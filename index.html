@@ -91,7 +91,7 @@ enemyClock+=dt;
 if(enemyClock>Math.max(.25,1.05-wave*.12)){enemyClock=0;const e=alive[Math.floor(Math.random()*alive.length)];if(e){const x=e.x+enemyOffset,y=e.y+enemyDrop;bombs.push({x,y});if(wave===5)bombs.push({x:x-35,y},{x:x+35,y})}}
 shotsI.forEach(p=>p.y-=650*dt);bombs.forEach(p=>p.y+=(wave===5?280:180+wave*15)*dt);drops.forEach(p=>p.y+=100*dt);
 for(const p of shotsI){
-for(const b of barriers){if(b.hp>0&&Math.abs(p.x-b.x)<25&&Math.abs(p.y-b.y)<10){b.hp--;p.y=-100;burst(p.x,p.y+100,'#65ffba',4);break}}
+for(const b of barriers){if(b.hp>0&&Math.abs(p.x-b.x)<25&&Math.abs(p.y-b.y)<10){b.hp--;burst(p.x,p.y,'#65ffba',4);p.y=-100;break}}
 for(const e of alive){const x=e.x+enemyOffset,y=e.y+enemyDrop;if(e.alive&&Math.hypot(p.x-x,p.y-y)<(wave===5?38:19)){p.y=-100;e.hp--;burst(x,y,'#ffce55',e.hp?5:18);if(e.hp<=0){e.alive=false;scoreI+=wave===5?500:10*wave;if(wave!==5&&Math.random()<.16)drops.push({x,y});if(scoreI>bestI){bestI=scoreI;bestLabel.textContent='BEST '+bestI;try{localStorage.setItem('familyInvadersBest',bestI)}catch(e){}}hud()}break}}
 }
 shotsI=shotsI.filter(p=>p.y>0);
